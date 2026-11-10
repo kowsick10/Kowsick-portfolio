@@ -1010,3 +1010,333 @@ html:not(.dark) .hero-accent { background-image: linear-gradient(100deg, #1d4ed8
   .site-header[data-scrolled='true'] { border-bottom: 1px solid rgb(var(--a1) / 0.16); }
   .site-header[data-scrolled='true'] .site-navbar { border-color: transparent; }
 }
+
+/* ==========================================================================
+   Terminal / HUD theme layer (modelled on the reference portfolio):
+   mono display type, //SECTION_NN labels, [ BRACKET ] buttons, [PROJ_NNN]
+   tags, square corners and thin technical borders. All features unchanged.
+   ========================================================================== */
+.dark { --bg: 6 8 12; --surface: 10 13 19; --card: 12 16 24; --elevated: 16 21 31; --line: 52 70 96; }
+:root { --rb-radius: 4px; }
+
+.section-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  color: rgb(var(--a1));
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+}
+.section-tag__num {
+  border: 1px solid rgb(var(--a1) / 0.6);
+  padding: 0.1rem 0.45rem;
+  color: rgb(var(--fg));
+  letter-spacing: 0.08em;
+}
+.section-title {
+  font-size: clamp(2rem, 6vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.section-title__dot { color: rgb(var(--a1)); }
+.proj-tag {
+  margin-bottom: 0.4rem;
+  color: rgb(var(--a1));
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+}
+
+/* Square, technical corners everywhere */
+.glass, .rainbow-card, .rainbow-border, .btn, .btn-ghost, .icon-btn, .field, .chip,
+.hero-tech, .hero-cta, .site-mobile-menu, .icon-tile, .rainbow-icon, .skill-keyboard-panel,
+.rainbow-card.rounded-2xl, .rounded-2xl, .rounded-3xl, .rounded-xl, .rounded-lg, .rounded-full:not(.cursor-ring):not(.cursor-dot) {
+  border-radius: 4px !important;
+}
+.rainbow-badge { border-radius: 2px; }
+.glass, .rainbow-card { backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* Calm the animated rainbow ring into a thin accent border with corner ticks */
+.rainbow-card::after, .rainbow-border::after {
+  background: linear-gradient(135deg, rgb(var(--a1) / 0.55), rgb(var(--line) / 0.4) 45%, rgb(var(--a1) / 0.55));
+  animation: none;
+  opacity: 1;
+}
+.rainbow-hover:hover { transform: translateY(-3px); }
+.rainbow-hover:hover::after { filter: none; background: rgb(var(--a1)); }
+.rainbow-hover:hover { box-shadow: 0 0 0 1px rgb(var(--a1) / 0.4), 0 18px 40px -24px rgb(var(--a1) / 0.5); }
+
+/* Mono UI text */
+.btn, .btn-ghost, .btn-primary, .chip, .hero-cta, .hero-link, .hero-tech, .navbar-brand,
+.site-navbar ul a, .hero-hello, .hero-role, kbd {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+.btn-primary, .hero-cta {
+  background: transparent;
+  color: rgb(var(--a1));
+  border: 1px solid rgb(var(--a1));
+  box-shadow: none;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.82rem;
+}
+.hero-cta { font-size: 0.95rem; min-height: 3.5rem; padding: 0 1.8rem; }
+.btn-primary:hover, .btn-primary:focus-visible, .hero-cta:hover {
+  background: rgb(var(--a1));
+  color: rgb(var(--on-accent));
+  box-shadow: 0 0 24px -6px rgb(var(--a1) / 0.7);
+}
+.btn-ghost { text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.78rem; }
+
+/* Brand + hero typography */
+.navbar-brand { font-size: 1.05rem !important; font-weight: 800; letter-spacing: 0.02em; }
+.navbar-prompt { color: rgb(var(--a1)); -webkit-text-fill-color: rgb(var(--a1)); }
+.navbar-brand span:last-child { background: none; -webkit-text-fill-color: rgb(var(--a1)); color: rgb(var(--a1)); }
+@media (min-width: 1024px) { .navbar-brand { font-size: 1.25rem !important; } }
+.hero-title { font-size: clamp(2.4rem, 4.6vw, 4.4rem); text-transform: uppercase; letter-spacing: -0.04em; }
+.hero-hello { font-size: clamp(1.1rem, 1.8vw, 1.6rem); }
+.hero-hello::before { content: '> '; color: rgb(var(--a1)); }
+.hero-role { font-size: clamp(1.1rem, 2vw, 1.7rem); color: rgb(var(--a1)); }
+.hero-accent { background: none; -webkit-text-fill-color: rgb(var(--a1)); color: rgb(var(--a1)); }
+html:not(.dark) .hero-accent { background-image: none; }
+.hero-photo { filter: grayscale(0.25) contrast(1.05); }
+.hero-copy .section-tag { margin-bottom: 1.25rem; }
+
+/* Hero stat counters */
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem 2.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed rgb(var(--line) / 0.6);
+  max-width: 34rem;
+}
+.hero-stats__value {
+  color: rgb(var(--fg));
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  font-weight: 800;
+}
+.hero-stats__label {
+  margin-top: 0.15rem;
+  color: rgb(var(--muted-soft));
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Faint scanline grid across the page */
+.site-content::after {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(var(--a1) / 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--a1) / 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+  content: '';
+  pointer-events: none;
+}
+
+/* Hero headline: "Hello All, I'm Kowsick_" with a blinking terminal caret */
+.hero-title { line-height: 1.08; }
+.hero-caret { animation: caret-blink 1s steps(1) infinite; }
+@keyframes caret-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hero-caret { animation: none; } }
+
+/* Photo lives in the Contact section (framed square, right of the heading) */
+.hero-copy { max-width: min(46rem, 100%); }
+.contact-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 2rem; }
+.contact-head > :first-child { flex: 1 1 24rem; }
+.contact-photo-wrap { flex: none; }
+.contact-photo {
+  width: clamp(11rem, 22vw, 15rem);
+  aspect-ratio: 1;
+  padding: 6px;
+  border: 1px solid rgb(var(--line) / 0.7);
+  background: rgb(var(--elevated));
+}
+.contact-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center center; }
+
+/* Navbar brand: plain accent text in both themes (the old gradient-clip rule
+   left a filled block behind "KARTHIK" in light mode). */
+.navbar-brand span:last-child,
+html:not(.dark) .navbar-brand span:last-child {
+  background: none;
+  background-image: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: rgb(var(--a1));
+  color: rgb(var(--a1));
+}
+
+/* ==========================================================================
+   Intro loader: greetings, name reveal, 0-100 counter, curtain wipe
+   ========================================================================== */
+.preloader { position: fixed; z-index: 100; inset: 0; overflow: hidden; font-family: 'JetBrains Mono', ui-monospace, monospace; }
+.preloader__panel { position: absolute; left: 0; width: 100%; height: 50.5%; background: rgb(var(--bg)); }
+.preloader__panel--top { top: 0; border-bottom: 1px solid rgb(var(--a1) / 0.5); }
+.preloader__panel--bottom { bottom: 0; }
+.preloader__content {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  color: rgb(var(--fg));
+}
+.preloader__top, .preloader__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: rgb(var(--muted-soft));
+  font-size: clamp(0.65rem, 1.2vw, 0.8rem);
+  letter-spacing: 0.14em;
+}
+.preloader__top span:first-child { color: rgb(var(--a1)); font-weight: 700; }
+.preloader__center { display: grid; gap: 1.25rem; }
+.preloader__greeting {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: rgb(var(--fg));
+  font-size: clamp(1rem, 2.4vw, 1.6rem);
+  animation: pre-word 0.33s ease-out both;
+}
+.preloader__dot { width: 0.55rem; height: 0.55rem; background: rgb(var(--a1)); border-radius: 50%; box-shadow: 0 0 12px rgb(var(--a1)); }
+.preloader__name {
+  font-size: clamp(2.4rem, 9.5vw, 8.5rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+.preloader__line { display: block; }
+.preloader__line--accent { color: rgb(var(--a1)); }
+.preloader__mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; }
+.preloader__letter { display: inline-block; }
+.preloader__bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+.preloader__count {
+  font-size: clamp(3.5rem, 13vw, 11rem);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+.preloader__count small { margin-left: 0.2em; color: rgb(var(--a1)); font-size: 0.28em; letter-spacing: 0; }
+.preloader__meta { flex-direction: column; align-items: flex-end; text-transform: uppercase; text-align: right; }
+.preloader__bar { position: absolute; right: 0; bottom: 0; left: 0; height: 3px; background: rgb(var(--line) / 0.25); }
+.preloader__bar span { display: block; height: 100%; background: rgb(var(--a1)); transform-origin: left; box-shadow: 0 0 14px rgb(var(--a1)); }
+@keyframes pre-word { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .preloader__greeting { animation: none; } }
+
+/* ---- Responsive + layout fixes ---- */
+/* Hero terminal card fills the space the portrait used to occupy */
+.hero-inner { justify-content: space-between; gap: 3rem; }
+.hero-terminal {
+  display: none;
+  width: min(26rem, 36vw);
+  flex: none;
+  /* keep clear of the robot's speech bubble in the bottom-right corner */
+  margin-right: max(0px, calc(230px - 6vw));
+  margin-bottom: clamp(3rem, 10vh, 7rem);
+  border: 1px solid rgb(var(--line) / 0.7);
+  background: rgb(var(--card) / 0.85);
+  box-shadow: 0 30px 60px -36px rgb(var(--a1) / 0.5);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+@media (min-width: 1280px) and (min-height: 700px) { .hero-terminal { display: block; } }
+.hero-terminal__bar {
+  display: flex; align-items: center; gap: 0.4rem;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid rgb(var(--line) / 0.6);
+}
+.hero-terminal__bar span { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: rgb(var(--line)); }
+.hero-terminal__bar span:first-child { background: #f87171; }
+.hero-terminal__bar span:nth-child(2) { background: #fbbf24; }
+.hero-terminal__bar span:nth-child(3) { background: #34d399; }
+.hero-terminal__bar em { margin-left: 0.6rem; color: rgb(var(--muted-soft)); font-size: 0.72rem; font-style: normal; }
+.hero-terminal__body { margin: 0; display: grid; gap: 0.9rem; padding: 1.1rem 1.2rem 1.3rem; color: rgb(var(--fg)); font: inherit; font-size: 0.82rem; line-height: 1.55; overflow-wrap: anywhere; }
+.hero-terminal__body p { margin: 0; }
+.t-dim { color: rgb(var(--a1)); }
+.t-out { color: rgb(var(--muted)); }
+
+/* Hero without the portrait: normal top padding on tablet/mobile (the old
+   rules pulled the copy up under the navbar to overlap the photo). */
+@media (max-width: 1023px) {
+  .hero-inner { margin-top: 0; padding-top: 7rem; min-height: 100vh; }
+}
+@media (max-width: 639px) {
+  .hero-inner { padding-top: 6.5rem; }
+  .hero-stats { gap: 1.25rem 1.75rem; }
+}
+
+/* Contact: keep the photo clear of the cards below */
+.contact-head { margin-bottom: 2.5rem; }
+.contact-head .mb-12 { margin-bottom: 0; }
+@media (max-width: 639px) {
+  .contact-photo { width: 11rem; }
+}
+
+/* Mobile navbar: keep brand + theme + menu on one row */
+@media (max-width: 639px) {
+  .navbar-brand { font-size: 0.9rem !important; }
+  .site-navbar { gap: 0.4rem; }
+}
+
+/* Loader: don't clip glyph bottoms inside the reveal mask */
+.preloader__mask { padding-bottom: 0.14em; margin-bottom: -0.14em; }
+.preloader__name { line-height: 1; }
+
+/* Theme orb: park it bottom-right on tablet/mobile so it never covers text */
+@media (max-width: 1023px) {
+  .hero .theme-orb { top: auto; bottom: 1rem; right: 0.25rem; }
+  .hero-inner { padding-bottom: 11rem; }
+}
+
+/* Robot mascot owns the bottom-right corner: keep the hero orb clear of it. */
+@media (min-width: 1024px) {
+  .hero .theme-orb { top: clamp(6.5rem, 14vh, 8.5rem); bottom: auto; }
+}
+@media (max-width: 1023px) {
+  .hero .theme-orb { right: 6.5rem; }
+}
+
+/* Orb on tablet/mobile: sit bottom-left under the socials, aligned with the content */
+@media (max-width: 1023px) {
+  .hero .theme-orb {
+    top: auto;
+    right: auto;
+    bottom: 0.75rem;
+    left: max(1rem, 3vw);
+    margin: 0;
+    transform-origin: bottom left;
+  }
+  .hero-inner { padding-bottom: 9.5rem; }
+}
+@media (max-width: 639px) {
+  .hero .theme-orb { left: 0.5rem; }
+}
+
+/* ---- Audit fixes ---- */
+/* Navbar: fit between 1024px and 1439px (Contact is already in the nav links) */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .navbar-hire, .site-navbar button[aria-label="Open command palette"] { display: none !important; }
+  .site-navbar { padding-inline: 1.5rem; gap: 0.75rem; }
+  .navbar-brand { font-size: 1.1rem !important; }
+  .site-navbar ul { gap: 0; }
+  .site-navbar ul a { font-size: clamp(0.8rem, 1.05vw, 0.98rem); padding-inline: clamp(0.4rem, 0.6vw, 0.7rem); }
+}
+/* Robot bubble: narrower so it stays out of the content */
+.robot-bubble { max-width: 13rem; }
+.robot-stage { width: clamp(5.5rem, 22vw, 9.5rem); }
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .site-navbar { padding-inline: 6%; }
+}

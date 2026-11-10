@@ -1,25 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
-import { animate, useInView, useReducedMotion } from 'framer-motion'
 import { GraduationCap, MapPin } from 'lucide-react'
 import { about, profile } from '../data'
+import Counter from './Counter'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
-
-function Counter({ to, suffix = '' }) {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-60px' })
-  const reduce = useReducedMotion()
-  const [v, setV] = useState(0)
-
-  useEffect(() => {
-    if (!inView) return undefined
-    if (reduce) { setV(to); return undefined }
-    const c = animate(0, to, { duration: 1.8, ease: 'easeOut', onUpdate: (l) => setV(Math.round(l)) })
-    return () => c.stop()
-  }, [inView, to, reduce])
-
-  return <span ref={ref}>{v}{suffix}</span>
-}
 
 export default function About() {
   const { education } = about

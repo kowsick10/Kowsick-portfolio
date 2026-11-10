@@ -31,8 +31,9 @@ export default function Navbar({ onOpenCommand }) {
     <header className="site-header fixed inset-x-0 top-0 z-[80] px-4 pt-4 md:px-6" data-scrolled={scrolled || open}>
       <nav aria-label="Primary" className="site-navbar glass mx-auto flex max-w-6xl items-center justify-between">
         <a href="#home" className="navbar-brand font-display text-lg font-extrabold tracking-tight" aria-label={`${profile.name}, back to top`}>
-          <span>Kowsick </span>
-          <span>Karthik</span>
+          <span className="navbar-prompt" aria-hidden="true">&gt; </span>
+          <span>KOWSICK_</span>
+          <span>KARTHIK</span>
         </a>
 
         <ul className="hidden items-center gap-1 lg:flex">
@@ -73,7 +74,7 @@ export default function Navbar({ onOpenCommand }) {
           <button type="button" onClick={onOpenCommand} className="icon-btn hidden xl:inline-flex" aria-label="Open command palette" aria-keyshortcuts="Control+K Meta+K">
             <Command className="h-4 w-4" aria-hidden="true" />
           </button>
-          <a href="#contact" className="btn-primary navbar-hire !py-2.5">Hire me</a>
+          <a href="#contact" className="btn-primary navbar-hire !hidden !py-2.5 sm:!inline-flex">[ Contact ]</a>
           <button
             type="button"
             className="icon-btn navbar-icon-btn lg:hidden"

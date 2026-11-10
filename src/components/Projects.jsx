@@ -1,4 +1,5 @@
 import { forwardRef, useCallback, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, ExternalLink, Maximize2, X } from 'lucide-react'
 import { projectFilters, projects } from '../data'
@@ -33,7 +34,7 @@ function Links({ p }) {
   )
 }
 
-const Card = forwardRef(function Card({ p, onOpen }, ref) {
+const Card = forwardRef(function Card({ p, index = 0, onOpen }, ref) {
   const tilt = useTilt(2)
   return (
     <motion.li
@@ -52,6 +53,7 @@ const Card = forwardRef(function Card({ p, onOpen }, ref) {
             <Maximize2 className="h-4 w-4" />
           </button>
         </div>
+        <p className="proj-tag" aria-hidden="true">{`[PROJ_${String(index + 1).padStart(3, '0')}]`}</p>
         <h3 className="font-display text-xl font-semibold">{p.title}</h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{p.summary}</p>
         <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Tech stack">
@@ -256,10 +258,11 @@ export default function Projects() {
       </Reveal>
 
       <motion.ul layout className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {list.map((p) => <Card key={p.title} p={p} onOpen={openProject} />)}
+        {list.map((p, i) => <Card key={p.title} p={p} index={i} onOpen={openProject} />)}
       </motion.ul>
 
-      {reduceMotion ? projectModal : <AnimatePresence>{projectModal}</AnimatePresence>}
+      {/* Portalled to <body> so it always sits above the navbar and robot */}
+      {createPortal(reduceMotion ? projectModal : <AnimatePresence>{projectModal}</AnimatePresence>, document.body)}
     </section>
   )
 }

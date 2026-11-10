@@ -88,7 +88,16 @@ export default function Contact() {
 
   return (
     <section id="contact" className="section">
-      <SectionHeading title="Let's work together" subtitle="Open to internships and full-time roles. Send a message and I will get back to you soon." />
+      <div className="contact-head">
+        <SectionHeading title="Let's work together" subtitle="Open to internships and full-time roles. Send a message and I will get back to you soon." />
+        {profile.photo && (
+          <Reveal delay={0.1} className="contact-photo-wrap">
+            <div className="contact-photo">
+              <img src={profile.photo} alt="Portrait of Kowsick Karthik" width="800" height="800" loading="lazy" />
+            </div>
+          </Reveal>
+        )}
+      </div>
 
       <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
         <Reveal>

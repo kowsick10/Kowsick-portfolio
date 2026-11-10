@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowDown, ArrowRight } from 'lucide-react'
-import { profile } from '../data'
+import { about, profile } from '../data'
+import Counter from './Counter'
 import { GithubIcon, SocialIcon } from './icons'
 import HeroOrb from './HeroOrb'
 
@@ -16,6 +17,13 @@ const techLogos = {
 
 const heroSocials = ['linkedin', 'github', 'leetcode', 'email']
 
+const terminalLines = [
+  ['who am i', profile.name],
+  ['cat role.txt', profile.roles[0]],
+  ['cat stack.txt', profile.heroSkills.join(' · ')],
+  ['pwd', profile.location],
+]
+
 export default function Hero() {
   const reduce = useReducedMotion()
   const item = (i) => ({
@@ -23,39 +31,21 @@ export default function Hero() {
     animate: { opacity: 1, y: 0 },
     transition: { delay: 0.2 + i * 0.1, duration: 0.7, ease: [0.22, 1, 0.36, 1] },
   })
-  const [firstName, ...rest] = profile.name.split(' ')
+  const [firstName] = profile.name.split(' ')
 
   return (
     <section id="home" className="hero relative isolate min-h-screen overflow-hidden">
-      <motion.div
-        className="hero-photo"
-        initial={reduce ? false : { opacity: 0, x: 40 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 0.25, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-      >
-        {profile.photo ? (
-          <img
-            src={profile.photo}
-            alt="Portrait of Kowsick Karthik"
-            width="960"
-            height="1280"
-            loading="eager"
-            fetchpriority="high"
-            className="hero-portrait"
-          />
-        ) : (
-          <div className="hero-monogram" aria-hidden="true"><span>KK</span></div>
-        )}
-      </motion.div>
-      <span className="hero-stripe" aria-hidden="true" />
-      <span className="hero-dots" aria-hidden="true" />
-
       <div className="hero-inner relative mx-auto flex min-h-screen w-full max-w-[1440px] items-center px-5 pb-16 pt-28 sm:px-8 lg:px-12 xl:px-[6%]">
         <div className="hero-copy relative z-10 min-w-0">
-          <motion.h1 {...item(0)} className="font-display text-fg">
-            <span className="hero-hello block">Hello, I’m</span>
-            <span className="hero-title mt-2 block font-extrabold">
-              {firstName} <span className="hero-accent">{rest.join(' ')}</span>
+          <motion.p {...item(0)} className="section-tag mb-5" aria-hidden="true">
+            <span className="section-tag__num">01</span>
+            <span>//SECTION_01</span>
+          </motion.p>
+          <motion.h1 {...item(0)} className="font-display text-fg" aria-label={`Hello All, I'm ${profile.name}`}>
+            <span className="hero-title block font-extrabold" aria-hidden="true">
+              Hello All,
+              <br />
+              I’m <span className="hero-accent">{firstName}<span className="hero-caret">_</span></span>
             </span>
           </motion.h1>
 
@@ -84,12 +74,21 @@ export default function Hero() {
 
           <motion.div {...item(4)} className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-4">
             <a href="#projects" className="hero-cta">
-              View My Projects <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              [ View My Projects ] <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </a>
             <a href="#contact" className="hero-link">
               Contact Me <ArrowRight className="h-5 w-5 text-a1" aria-hidden="true" />
             </a>
           </motion.div>
+
+          <motion.dl {...item(4.5)} className="hero-stats">
+            {about.stats.slice(0, 3).map((s) => (
+              <div key={s.label}>
+                <dd className="hero-stats__value"><Counter to={s.value} suffix={s.suffix} /></dd>
+                <dt className="hero-stats__label">{s.label}</dt>
+              </div>
+            ))}
+          </motion.dl>
 
           <motion.ul {...item(5)} className="mt-12 flex gap-4" aria-label="Social links">
             {profile.socials.filter((s) => heroSocials.includes(s.key)).map((social) => (
@@ -107,11 +106,27 @@ export default function Hero() {
             ))}
           </motion.ul>
         </div>
+
+        <motion.div {...item(3)} className="hero-terminal" aria-hidden="true">
+          <div className="hero-terminal__bar">
+            <span /><span /><span />
+            <em>kowsick@portfolio: ~</em>
+          </div>
+          <div className="hero-terminal__body">
+            {terminalLines.map(([cmd, out]) => (
+              <p key={cmd}>
+                <span className="t-dim">$ </span>{cmd}
+                <span className="t-out block">{out}</span>
+              </p>
+            ))}
+            <p><span className="t-dim">$ </span><span className="hero-caret">█</span></p>
+          </div>
+        </motion.div>
       </div>
 
       <HeroOrb />
 
-      <a href="#about" aria-label="Scroll to about section" className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 text-muted transition hover:text-fg lg:block">
+      <a href="#about" aria-label="Scroll to about section" className="absolute bottom-3 left-1/2 z-10 hidden -translate-x-1/2 p-3 text-muted transition hover:text-fg lg:block">
         <ArrowDown className="h-5 w-5 animate-bounce" />
       </a>
     </section>

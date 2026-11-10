@@ -9,7 +9,7 @@ export const profile = {
   email: 'kowsickkarthik007@gmail.com',
   phone: '+91 8667662352',
   location: 'Chennai, India',
-  photo: `${import.meta.env.BASE_URL}images/1000012069.jpg`,
+  photo: `${import.meta.env.BASE_URL}images/kowsick-portrait.jpg`,
   resume: `${import.meta.env.BASE_URL}resume.pdf`,
   available: 'Available for internships & full-time roles',
   intro:

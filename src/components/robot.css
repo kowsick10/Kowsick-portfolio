@@ -1,0 +1,146 @@
+/* Robot mascot. Poses are driven by data-pose / data-wave on the <svg>. */
+.robot-widget {
+  position: fixed;
+  z-index: 60;
+  right: max(0.75rem, env(safe-area-inset-right));
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+  pointer-events: none;
+}
+.robot-stage { position: relative; width: clamp(5.5rem, 22vw, 11rem); pointer-events: auto; }
+.robot-hit { display: block; width: 100%; background: none; border: 0; padding: 0; cursor: pointer; filter: drop-shadow(0 12px 18px rgb(0 0 0 / 0.35)); }
+.robot-hit:focus-visible { outline: 2px solid rgb(var(--a1)); outline-offset: 4px; }
+.robot-hide {
+  position: absolute; top: -0.25rem; right: -0.25rem; z-index: 2;
+  display: grid; width: 1.5rem; height: 1.5rem; place-items: center;
+  border: 1px solid rgb(var(--line) / 0.7); border-radius: 4px;
+  background: rgb(var(--card)); color: rgb(var(--muted));
+  opacity: 0; transition: opacity 200ms;
+}
+.robot-stage:hover .robot-hide, .robot-hide:focus-visible { opacity: 1; }
+@media (hover: none) { .robot-hide { opacity: 0.85; } }
+.robot-fab {
+  position: fixed; z-index: 60;
+  right: max(0.75rem, env(safe-area-inset-right)); bottom: max(0.75rem, env(safe-area-inset-bottom));
+  display: grid; width: 2.75rem; height: 2.75rem; place-items: center;
+  border: 1px solid rgb(var(--a1)); border-radius: 4px;
+  background: rgb(var(--card)); color: rgb(var(--a1));
+  box-shadow: 0 0 18px -6px rgb(var(--a1) / 0.7);
+}
+
+.robot-bubble {
+  max-width: 15rem;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgb(var(--a1) / 0.7);
+  border-radius: 4px;
+  background: rgb(var(--card) / 0.96);
+  color: rgb(var(--fg));
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  box-shadow: 0 10px 28px -16px rgb(var(--a1) / 0.6);
+  animation: robot-pop 0.35s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+.robot-bubble span { color: rgb(var(--a1)); }
+@media (max-width: 639px) { .robot-bubble { display: none; } }
+@keyframes robot-pop { from { opacity: 0; transform: translateY(6px) scale(0.92); } to { opacity: 1; transform: none; } }
+
+/* ---- the robot itself ---- */
+.robot { display: block; overflow: visible; --al: 8deg; --ar: -8deg; --tilt: 0deg; --ex: 0px; --ey: 0px; }
+.robot * { transform-box: view-box; }
+
+.robot-figure { transform-origin: 100px 212px; animation: robot-float 3.2s ease-in-out infinite; }
+.robot-head { transform-origin: 100px 112px; transform: rotate(var(--tilt)); transition: transform 0.7s cubic-bezier(.34, 1.56, .64, 1); }
+.robot-face { transform: translate(var(--ex), var(--ey)); transition: transform 0.12s linear; }
+.robot-arm { transition: transform 0.7s cubic-bezier(.34, 1.56, .64, 1); }
+.robot-arm--l { transform-origin: 68px 122px; transform: rotate(var(--al)); }
+.robot-arm--r { transform-origin: 132px 122px; transform: rotate(var(--ar)); }
+.robot-eyes--open { transform-origin: 100px 66px; animation: robot-blink 4.2s infinite; }
+.robot-hand circle:last-child { animation: robot-led 1.6s ease-in-out infinite alternate; }
+.robot-chest { transform-origin: 100px 124px; }
+
+.robot-leg { transform-origin: 50% 0; transform-box: fill-box; animation: robot-leg 2.6s ease-in-out infinite alternate; }
+.robot-leg--b { animation-delay: -0.8s; }
+.robot-leg--c { animation-delay: -1.5s; }
+.robot-leg--d { animation-delay: -2.1s; }
+
+.robot-aura-wrap, .robot-heart, .robot-confetti { pointer-events: none; }
+.robot-aura { transform-origin: 100px 118px; opacity: 0; }
+
+/* Poses (left arm raises with +deg, right arm with -deg) */
+.robot[data-pose='home']            { --al: 8deg;   --ar: -70deg;  --tilt: 0deg; }
+.robot[data-pose='about']           { --al: 14deg;  --ar: -48deg;  --tilt: -9deg; }
+.robot[data-pose='skills']          { --al: 72deg;  --ar: -72deg;  --tilt: 0deg; }
+.robot[data-pose='experience']      { --al: 20deg;  --ar: -62deg;  --tilt: 3deg; }
+.robot[data-pose='projects']        { --al: 92deg;  --ar: -92deg;  --tilt: 0deg; }
+.robot[data-pose='certifications']  { --al: 22deg;  --ar: -22deg;  --tilt: 4deg; }
+.robot[data-pose='theme']            { --al: 92deg;  --ar: -92deg;  --tilt: 0deg; }
+.robot[data-pose='contact']         { --al: 76deg;  --ar: -76deg;  --tilt: 6deg; }
+
+.robot[data-wave~='r'] .robot-arm--r, .robot[data-wave='lr'] .robot-arm--r { animation: robot-wave-r 0.55s ease-in-out infinite alternate; }
+.robot[data-wave='lr'] .robot-arm--l { animation: robot-wave-l 0.55s ease-in-out infinite alternate; }
+
+.robot[data-pose='skills'] .robot-aura { opacity: 0.9; animation: robot-aura 2.2s linear infinite; }
+.robot[data-pose='skills'] .robot-hand { animation: robot-power 0.9s ease-in-out infinite alternate; }
+.robot[data-pose='skills'] .robot-eyes--power { animation: robot-power 0.9s ease-in-out infinite alternate; }
+.robot[data-pose='projects'] .robot-figure { animation: robot-jump 0.85s cubic-bezier(.3, 0, .4, 1) infinite; }
+.robot[data-pose='experience'] .robot-torso { transform-origin: 100px 130px; transform: scale(1.04); }
+.robot[data-pose='certifications'] .robot-chest { animation: robot-badge 1.1s ease-in-out infinite; }
+.robot[data-pose='about'] .robot-eyes--think { animation: robot-think 2.4s ease-in-out infinite alternate; }
+
+.robot-heart { transform-origin: 160px 24px; animation: robot-heart 1.8s ease-out infinite; }
+.robot-confetti rect { animation: robot-confetti 1.1s ease-out forwards; }
+
+@keyframes robot-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes robot-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.08); } }
+@keyframes robot-led { from { opacity: 0.55; } to { opacity: 1; } }
+@keyframes robot-leg { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes robot-wave-r { from { transform: rotate(calc(var(--ar) + 16deg)); } to { transform: rotate(calc(var(--ar) - 14deg)); } }
+@keyframes robot-wave-l { from { transform: rotate(calc(var(--al) + 14deg)); } to { transform: rotate(calc(var(--al) - 16deg)); } }
+@keyframes robot-aura { to { transform: rotate(360deg); } }
+@keyframes robot-power { from { filter: brightness(1); } to { filter: brightness(1.7) drop-shadow(0 0 6px #22D3EE); } }
+@keyframes robot-jump {
+  0%, 100% { transform: translateY(0) scale(1.06, 0.92); }
+  20% { transform: translateY(0) scale(0.96, 1.05); }
+  50% { transform: translateY(-20px) scale(0.97, 1.04); }
+  80% { transform: translateY(0) scale(1.06, 0.92); }
+}
+@keyframes robot-badge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+@keyframes robot-think { from { transform: translate(-1px, 0); } to { transform: translate(2px, -2px); } }
+@keyframes robot-heart { 0% { opacity: 0; transform: translateY(8px) scale(0.4); } 25% { opacity: 1; transform: scale(1.1); } 100% { opacity: 0; transform: translateY(-16px) scale(1); } }
+@keyframes robot-confetti { from { opacity: 1; transform: translate(0, 0) rotate(0); } to { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .robot *, .robot-bubble { animation: none !important; }
+  .robot-arm, .robot-head, .robot-face { transition: none; }
+}
+
+/* 3D robot */
+.robot-3d {
+  display: block;
+  width: 100%;
+  aspect-ratio: 200 / 224;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  filter: drop-shadow(0 14px 20px rgb(0 0 0 / 0.35));
+}
+.robot-3d:active { cursor: grabbing; }
+.robot-3d:focus-visible { outline: 2px solid rgb(var(--a1)); outline-offset: 4px; border-radius: 4px; }
+.robot-3d canvas { display: block; width: 100% !important; height: 100% !important; }
+.robot-caption {
+  margin: 0;
+  color: rgb(var(--muted-soft));
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+@media (max-width: 639px) { .robot-caption { display: none; } }
