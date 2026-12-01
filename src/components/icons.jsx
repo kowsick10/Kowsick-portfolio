@@ -1,5 +1,5 @@
 import {
-  Mail, Code2, FileSearch, Dumbbell, Car, Calculator, TerminalSquare, BarChart3,
+  Mail, Code2, FileSearch, Dumbbell, Calculator, TerminalSquare, BarChart3, FileText, Clapperboard,
   Braces, Layout, Server, Database, Brain, Wrench, Trophy, Flag, Users, Megaphone,
 } from 'lucide-react'
 
@@ -27,7 +27,7 @@ export const SocialIcon = ({ name, ...p }) => {
 }
 
 const map = {
-  resume: FileSearch, fitness: Dumbbell, parking: Car, roi: Calculator, code: TerminalSquare, chart: BarChart3,
+  resume: FileSearch, fitness: Dumbbell, pdf: FileText, film: Clapperboard, roi: Calculator, code: TerminalSquare, chart: BarChart3,
   languages: Braces, frontend: Layout, backend: Server, database: Database, ai: Brain, tools: Wrench,
   trophy: Trophy, flag: Flag, users: Users, crowd: Megaphone,
 }

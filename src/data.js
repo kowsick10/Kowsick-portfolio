@@ -69,7 +69,7 @@ export const experience = [
     points: [
       'Building mobile and web features with Flutter, React Native and Spring Boot, secured with JWT auth and backed by REST APIs and PostgreSQL.',
       'Integrating Razorpay payments into mobile and web flows.',
-      'Working on ParkShare and a fitness trainer mobile app, plus website development.',
+      'Working on a fitness trainer mobile app, plus website development.',
     ],
     tags: ['Flutter', 'React Native', 'Spring Boot', 'JWT', 'REST APIs', 'PostgreSQL', 'Razorpay'],
   },
@@ -115,6 +115,35 @@ export const experience = [
 // TODO: replace github/live with each project's real repo/deploy link (leave live: '' to hide that button)
 export const projects = [
   {
+    title: 'VFX Workshop Website',
+    icon: 'film',
+    categories: ['Full-Stack'],
+    summary: 'A student registration and workshop website for i5 VFX Studio, featuring VFX, animation, filmmaking and AI creative programs.',
+    highlights: [
+      'Single-page showcase for VFX, animation, editing, cinematography and photography programs',
+      'Online student registration with secure Razorpay checkout',
+      'Responsive React interface backed by an Express.js API',
+    ],
+    stack: ['React.js', 'Vite', 'JavaScript', 'Node.js', 'Express.js', 'Razorpay', 'Vercel'],
+    github: 'https://github.com/kowsick10/VFX-Workshop-Website',
+    live: 'https://vfx-workshop-website-client-fimt.vercel.app',
+  },
+  {
+    title: 'NexzPDF Hub',
+    icon: 'pdf',
+    categories: ['Full-Stack'],
+    summary: 'A full-stack PDF management platform offering nine tools for merging, splitting, compressing, converting and securing PDF documents.',
+    highlights: [
+      'Merge, split, compress, rotate and unlock PDF documents',
+      'Convert JPG to PDF, PDF to JPG and Word to PDF',
+      'Secure uploads, session-based access, rate limiting and automatic file deletion after 60 minutes',
+      'Dockerized deployment with HTTPS support',
+    ],
+    stack: ['React.js', 'TypeScript', 'Vite', 'Tailwind CSS', 'Python', 'FastAPI', 'Docker', 'Nginx'],
+    github: 'https://github.com/kowsick10/NexzPDF-Hub',
+    live: 'https://pdf.nexzware.com',
+  },
+  {
     title: 'AI Resume Analyzer',
     icon: 'resume',
     categories: ['AI', 'Full-Stack'],
@@ -143,19 +172,6 @@ export const projects = [
     live: '',
   },
   {
-    title: 'ParkShare',
-    icon: 'parking',
-    categories: ['Mobile', 'Full-Stack'],
-    summary: 'A parking management app for finding spaces, checking availability and booking in a few taps.',
-    highlights: [
-      'Parking space discovery, live availability and booking workflow',
-      'Spring Boot services with PostgreSQL behind clean REST APIs',
-    ],
-    stack: ['Flutter', 'Spring Boot', 'PostgreSQL', 'REST APIs'],
-    github: 'https://github.com/kowsick10',
-    live: '',
-  },
-  {
     title: 'Invoicing ROI Simulator',
     icon: 'roi',
     categories: ['Full-Stack'],
@@ -180,7 +196,7 @@ export const projects = [
     ],
     stack: ['React', 'Vite', 'Tailwind', 'react-ace', 'Go (Gin)', 'Docker'],
     github: 'https://github.com/kowsick10',
-    live: '',
+    live: 'https://coderunner-eosin.vercel.app/',
   },
   {
     title: 'LeetCode & CodeChef Dashboard',
